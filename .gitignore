@@ -179,3 +179,39 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Datos crudos (confidenciales / no se suben a GitHub)
+datos/
+*.csv
+
+# Salidas temporales y tablas intermedias generadas por los scripts
+salidas/datos_procesados/
+salidas/reportes/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Cache y archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Variables de entorno o credenciales locales
+.env
+.env.*
+
+# Archivos temporales del sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*
+
+# Nota: salidas/graficos/ y entregables/ SI se versionan en Git.
