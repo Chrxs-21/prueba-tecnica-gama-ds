@@ -1,0 +1,44 @@
+﻿id_producto,descripcion,id_categoria,categoria,gerencia,unidad_medida,costo_unitario_usd,precio_ref_sin_iva_usd,tasa_iva,estado_catalogo,fecha_actualizacion
+P0027,Bebidas Marca C 300ml,CAT04,Bebidas y Licores,Consumo,UN,5.45,7.49,0.16,ACTIVO,2026-10-01
+P0015,Charcutería Marca G 700g,CAT02,Charcutería y Lácteos,Frescos,KG,8.92,12.58,0.16,ACTIVO,2026-10-01
+P0009,Charcutería Marca A 100g,CAT02,Charcutería y Lácteos,Frescos,KG,4.94,7.36,0.0,HISTORICO_PROVEEDOR_ANT,2026-06-15
+P0024,Despensa Marca H 800ml,CAT03,Despensa Seca,Abarrotes,UN,1.56,1.96,0.16,ACTIVO,2026-10-01
+P0032,Bebidas Marca H 800ml,CAT04,Bebidas y Licores,Consumo,UN,4.16,6.35,0.16,ACTIVO,2026-10-01
+P0039,Cuidado Marca G 700ml,CAT05,Cuidado Personal,No Alimentos,UN,2.91,4.67,0.16,ACTIVO,2026-10-01
+P0018,Despensa Marca B 200ml,CAT03,Despensa Seca,Abarrotes,UN,1.41,1.77,0.08,ACTIVO,2026-10-01
+P0012,Charcutería Marca D 400g,CAT02,Charcutería y Lácteos,Frescos,KG,5.83,7.85,0.0,ACTIVO,2026-10-01
+P0008,Carnicería Marca H 800g,CAT01,Carnicería y Aves,Frescos,KG,3.25,4.44,0.16,ACTIVO,2026-10-01
+P0011,Charcutería Marca C 300g,CAT02,Charcutería y Lácteos,Frescos,KG,8.43,11.49,0.0,ACTIVO,2026-10-01
+P0036,Cuidado Marca D 400ml,CAT05,Cuidado Personal,No Alimentos,UN,2.16,3.35,0.16,ACTIVO,2026-10-01
+P0013,Charcutería Marca E 500g,CAT02,Charcutería y Lácteos,Frescos,KG,7.1,9.56,0.0,ACTIVO,2026-10-01
+P0040,Cuidado Marca H 800ml,CAT05,Cuidado Personal,No Alimentos,UN,2.07,3.26,0.16,ACTIVO,2026-10-01
+P0021,Despensa Marca E 500ml,CAT03,Despensa Seca,Abarrotes,UN,1.29,1.74,0.16,ACTIVO,2026-10-01
+P0038,Cuidado Marca F 600ml,CAT05,Cuidado Personal,No Alimentos,UN,2.34,3.71,0.16,ACTIVO,2026-10-01
+P0033,Cuidado Marca A 100ml,CAT05,Cuidado Personal,No Alimentos,UN,2.69,3.98,0.16,ACTIVO,2026-10-01
+P0010,Charcutería Marca B 200g,CAT02,Charcutería y Lácteos,Frescos,KG,6.98,9.56,0.0,ACTIVO,2026-10-01
+P0029,Bebidas Marca E 500ml,CAT04,Bebidas y Licores,Consumo,UN,4.87,7.2,0.16,ACTIVO,2026-10-01
+P0001,Carnicería Marca A 100g,CAT01,Carnicería y Aves,Frescos,KG,3.45,4.83,0.0,HISTORICO_PROVEEDOR_ANT,2026-06-15
+P0034,Cuidado Marca B 200ml,CAT05,Cuidado Personal,No Alimentos,UN,1.81,2.77,0.16,ACTIVO,2026-10-01
+P0004,Carnicería Marca D 400g,CAT01,Carnicería y Aves,Frescos,KG,3.79,4.78,0.0,ACTIVO,2026-10-01
+P0005,Carnicería Marca E 500g,CAT01,Carnicería y Aves,Frescos,KG,5.84,7.7,0.0,ACTIVO,2026-10-01
+P0003,Carnicería Marca C 300g,CAT01,Carnicería y Aves,Frescos,KG,7.29,9.2,0.0,ACTIVO,2026-10-01
+P0007,Carnicería Marca G 700g,CAT01,Carnicería y Aves,Frescos,KG,4.23,5.76,0.16,ACTIVO,2026-10-01
+P0014,Charcutería Marca F 600g,CAT02,Charcutería y Lácteos,Frescos,KG,7.52,10.93,0.16,ACTIVO,2026-10-01
+P0035,Cuidado Marca C 300ml,CAT05,Cuidado Personal,No Alimentos,UN,2.05,3.25,0.16,ACTIVO,2026-10-01
+P0023,Despensa Marca G 700ml,CAT03,Despensa Seca,Abarrotes,UN,2.32,2.84,0.16,ACTIVO,2026-10-01
+P0030,Bebidas Marca F 600ml,CAT04,Bebidas y Licores,Consumo,UN,3.72,5.56,0.16,ACTIVO,2026-10-01
+P0031,Bebidas Marca G 700ml,CAT04,Bebidas y Licores,Consumo,UN,2.7,3.87,0.16,ACTIVO,2026-10-01
+P0028,Bebidas Marca D 400ml,CAT04,Bebidas y Licores,Consumo,UN,2.99,4.52,0.16,ACTIVO,2026-10-01
+P0020,Despensa Marca D 400ml,CAT03,Despensa Seca,Abarrotes,UN,2.2,2.73,0.16,ACTIVO,2026-10-01
+P0009,Charcutería Marca A 100g,CAT02,Charcutería y Lácteos,Frescos,KG,5.15,7.36,0.0,ACTIVO,2026-10-01
+P0022,Despensa Marca F 600ml,CAT03,Despensa Seca,Abarrotes,UN,1.71,2.09,0.16,ACTIVO,2026-10-01
+P0006,Carnicería Marca F 600g,CAT01,Carnicería y Aves,Frescos,KG,6.63,8.74,0.16,ACTIVO,2026-10-01
+P0002,Carnicería Marca B 200g,CAT01,Carnicería y Aves,Frescos,KG,4.81,6.13,0.0,ACTIVO,2026-10-01
+P0017,Despensa Marca A 100ml,CAT03,Despensa Seca,Abarrotes,UN,2.29,3.19,0.08,HISTORICO_PROVEEDOR_ANT,2026-06-15
+P0037,Cuidado Marca E 500ml,CAT05,Cuidado Personal,No Alimentos,UN,2.63,3.99,0.16,ACTIVO,2026-10-01
+P0019,Despensa Marca C 300ml,CAT03,Despensa Seca,Abarrotes,UN,1.77,2.22,0.16,ACTIVO,2026-10-01
+P0026,Bebidas Marca B 200ml,CAT04,Bebidas y Licores,Consumo,UN,3.86,5.54,0.16,ACTIVO,2026-10-01
+P0025,Bebidas Marca A 100ml,CAT04,Bebidas y Licores,Consumo,UN,2.62,3.84,0.16,ACTIVO,2026-10-01
+P0001,Carnicería Marca A 100g,CAT01,Carnicería y Aves,Frescos,KG,3.59,4.83,0.0,ACTIVO,2026-10-01
+P0017,Despensa Marca A 100ml,CAT03,Despensa Seca,Abarrotes,UN,2.39,3.19,0.08,ACTIVO,2026-10-01
+P0016,Charcutería Marca H 800g,CAT02,Charcutería y Lácteos,Frescos,KG,6.04,8.02,0.16,ACTIVO,2026-10-01

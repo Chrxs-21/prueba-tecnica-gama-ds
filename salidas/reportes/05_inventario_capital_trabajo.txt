@@ -1,0 +1,99 @@
+
+================================================================================================
+REPORTE PARTE C: INVENTARIO, DOI Y CAPITAL DE TRABAJO (SPRINT 5)
+================================================================================================
+Fecha de ejecucion: 2026-12-19 21:33:22
+
+================================================================================================
+AUDITORIA DE INVENTARIO (2026-11-30) Y CONSTRUCCION DE METRICAS DOI
+================================================================================================
+Filas: 320 | Llaves unicas (sucursal x SKU): 320 (8 tiendas x 40 SKUs) | Fecha corte: 2026-11-30 | Nulos: 0 | Negativos: 0 | Discrepancias UM: 0
+
+--- Tabla 1: Salud Global del Inventario al 2026-11-30 (320 pares SKU x Sucursal) ---
+estado_stock             | pares | %pares | cap_disp$  | %cap   | cap_trans$ | vta_dia$  | doi_med
+-------------------------+-------+--------+------------+--------+------------+-----------+--------
+QUIEBRE (Stock = 0)      | 6     | 1.9%   | $0.00      | 0.0%   | $1,397.44  | $134.59   | 0.0d   
+RIESGO_INMINENTE (<7d)   | 0     | 0.0%   | $0.00      | 0.0%   | $0.00      | $0.00     | N/A    
+SALUDABLE (7-60d)        | 308   | 96.2%  | $36,596.21 | 88.8%  | $0.00      | $3,303.34 | 16.1d  
+SOBRE_STOCK (>60d)       | 6     | 1.9%   | $4,626.50  | 11.2%  | $0.00      | $58.48    | 118.7d 
+STOCK_MUERTO (Venta = 0) | 0     | 0.0%   | $0.00      | 0.0%   | $0.00      | $0.00     | N/A    
+TOTAL CADENA             | 320   | 100.0% | $41,222.71 | 100.0% | $1,397.44  | $3,496.41 | 16.1d  
+
+--- Tabla 2: Capital Inmovilizado, Quiebres y Sobre-stock por Sucursal ---
+id   | sucursal        | d_op | cap_tot$ | quiebres(vta/d) | riesgo<7d(vta/d) | ss+sm | cap_atrap(%tda)
+-----+-----------------+------+----------+-----------------+------------------+-------+----------------
+S001 | Altamira Sur    | 30d  | $6,639   | 3 ($66/d)       | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+S002 | Parque Central  | 30d  | $8,913   | 0 ($0/d)        | 0 ($0/d)         | 3+0   | $2,797 (31.4%) 
+S003 | Los Cedros      | 20d  | $4,542   | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+S004 | Valle Arriba    | 30d  | $5,319   | 3 ($69/d)       | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+S005 | El Paraíso      | 30d  | $4,337   | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+S006 | Sabana Grande   | 30d  | $2,524   | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+S007 | Prados del Este | 30d  | $6,590   | 0 ($0/d)        | 0 ($0/d)         | 3+0   | $1,829 (27.8%) 
+S008 | Bello Monte     | 15d  | $2,358   | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+
+--- Tabla 3: Capital Inmovilizado, Quiebres y Sobre-stock por Categoria ---
+categoria             | cap_tot$ | doi_pond | quiebres(vta/d) | riesgo<7d(vta/d) | ss+sm | cap_atrap(%cat)
+----------------------+----------+----------+-----------------+------------------+-------+----------------
+Cuidado Personal      | $9,881   | 25.7d    | 0 ($0/d)        | 0 ($0/d)         | 6+0   | $4,626 (46.8%) 
+Bebidas y Licores     | $10,500  | 14.3d    | 6 ($135/d)      | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+Carnicería y Aves     | $7,874   | 16.0d    | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+Charcutería y Lácteos | $8,558   | 16.9d    | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+Despensa Seca         | $4,409   | 14.9d    | 0 ($0/d)        | 0 ($0/d)         | 0+0   | $0 (0.0%)      
+
+================================================================================================
+PARTE C.1: QUIEBRES DE STOCK (stock_disponible == 0) Y VENTA DIARIA EN RIESGO
+================================================================================================
+Total pares SKU-Sucursal en quiebre: 6 | Venta diaria en riesgo: $134.59/dia (Margen en riesgo: $34.89/dia) | Sin pedido en transito: 0 ($0.00/dia)
+Impacto si el retraso dura 7 dias: $942.16 en venta perdida ($244.24 en margen bruto).
+
+--- Tabla 4: Listado de Quiebres de Stock (ordenado por Venta Diaria en Riesgo USD/dia) ---
+suc  | nombre_suc   | sku   | producto              | categoria         | vta/d_u | vta/d$ | transito | cob_tr
+-----+--------------+-------+-----------------------+-------------------+---------+--------+----------+-------
+S004 | Valle Arriba | P0026 | Bebidas Marca B 200ml | Bebidas y Licores | 5.3 UN  | $27.88 | 74.0     | 14.0d 
+S004 | Valle Arriba | P0027 | Bebidas Marca C 300ml | Bebidas y Licores | 3.4 UN  | $24.21 | 48.0     | 14.1d 
+S001 | Altamira Sur | P0026 | Bebidas Marca B 200ml | Bebidas y Licores | 4.5 UN  | $23.85 | 63.0     | 13.9d 
+S001 | Altamira Sur | P0027 | Bebidas Marca C 300ml | Bebidas y Licores | 3.3 UN  | $23.26 | 46.0     | 14.1d 
+S001 | Altamira Sur | P0025 | Bebidas Marca A 100ml | Bebidas y Licores | 5.1 UN  | $18.49 | 71.0     | 14.0d 
+S004 | Valle Arriba | P0025 | Bebidas Marca A 100ml | Bebidas y Licores | 4.6 UN  | $16.91 | 65.0     | 14.0d 
+
+================================================================================================
+PARTE C.2: SOBRE-STOCK SEVERO (DOI > 60 DIAS) Y STOCK MUERTO
+================================================================================================
+Sobre-stock (DOI > 60d): 6 pares | Capital inmovilizado: $4,626.50 (11.2% del capital total)
+Stock Muerto (Stock > 0, Venta Nov = 0): 0 pares | Capital inmovilizado: $0.00 (0.0% del capital total)
+Total capital atrapado (>60d + Muerto): $4,626.50 (11.2% del total) | Capital liberable llevando stock a techo de 30 dias (y liquidando muerto): $3,487.00
+
+--- Tabla 5A: Detalle completo de Stock Muerto (Stock > 0 y Venta Noviembre = 0) ---
+No se encontraron registros con Stock Muerto (todos los SKUs con stock tuvieron venta en Nov).
+
+--- Tabla 5B: Top 25 combinaciones en Sobre-stock Severo (DOI > 60d, ordenado por Capital $) ---
+suc  | nombre_suc      | sku   | producto              | categoria        | stock    | vta/d_u | doi  | cap_disp$ | exced_30d$
+-----+-----------------+-------+-----------------------+------------------+----------+---------+------+-----------+-----------
+S002 | Parque Central  | P0033 | Cuidado Marca A 100ml | Cuidado Personal | 521.0 UN | 3.87    | 135d | $1,401.49 | $1,089.45 
+S007 | Prados del Este | P0033 | Cuidado Marca A 100ml | Cuidado Personal | 311.0 UN | 2.30    | 135d | $836.59   | $650.98   
+S002 | Parque Central  | P0035 | Cuidado Marca C 300ml | Cuidado Personal | 364.0 UN | 3.17    | 115d | $746.20   | $551.45   
+S002 | Parque Central  | P0034 | Cuidado Marca B 200ml | Cuidado Personal | 359.0 UN | 3.23    | 111d | $649.79   | $474.22   
+S007 | Prados del Este | P0034 | Cuidado Marca B 200ml | Cuidado Personal | 298.0 UN | 2.43    | 122d | $539.38   | $407.25   
+S007 | Prados del Este | P0035 | Cuidado Marca C 300ml | Cuidado Personal | 221.0 UN | 2.27    | 98d  | $453.05   | $313.65   
+
+================================================================================================
+[APORTE ADICIONAL] RIESGO DE QUIEBRE INMINENTE (0 < DOI < 7d) Y REDISTRIBUCION INTERNA
+================================================================================================
+
+--- Tabla 6: Pares en Riesgo Inminente (0 < DOI < 7d) — Total: 0 | Vta diaria: $0.00/dia ---
+No hay pares en el rango 0 < DOI < 7 dias.
+
+--- Tabla 7: Oportunidades de Transferencia Interna entre Sucursales (mismo SKU) ---
+No hay coincidencia directa de SKUs entre sucursales en quiebre/<7d y en sobre-stock.
+
+--- Tabla 8: Control Metodologico - Impacto de normalizar por dias operados reales (S003 y S008) ---
+id   | sucursal    | denominador | doi_med_real | doi_med_30d | pares_>60d(real->30d) | cap_>60d(real->30d)
+-----+-------------+-------------+--------------+-------------+-----------------------+--------------------
+S003 | Los Cedros  | 20d vs 30d  | 15.6d        | 23.3d       | 0 -> 0 (+0 falsos)    | $0 -> $0           
+S008 | Bello Monte | 15d vs 30d  | 16.7d        | 33.4d       | 0 -> 0 (+0 falsos)    | $0 -> $0           
+
+================================================================================================
+GRAFICOS DEFINITIVOS GENERADOS (300 DPI - PALETA CORPORATIVA 2A)
+================================================================================================
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\07_inventario_quiebres_riesgo.png
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\08_inventario_sobrestock_capital.png

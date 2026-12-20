@@ -1,0 +1,9 @@
+﻿id_sucursal,nombre_sucursal,formato,m2_piso,zona
+S001,Sucursal Altamira Sur,Plus,2400,Este
+S002,Sucursal Parque Central,Plus,1950,Centro
+S003,Sucursal Los Cedros,Super,1450,Este
+S004,Sucursal Valle Arriba,Plus,1800,Sureste
+S005,Sucursal El Paraíso,Super,1300,Oeste
+S006,Sucursal Sabana Grande,Express,420,Centro
+S007,Sucursal Prados del Este,Super,1500,Sureste
+S008,Sucursal Bello Monte,Express,380,Centro-Sur

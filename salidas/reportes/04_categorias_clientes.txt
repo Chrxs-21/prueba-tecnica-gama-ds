@@ -1,0 +1,143 @@
+
+============================================================================================
+REPORTE PARTES B.2 Y B.3: CATEGORIAS, PRECIO VS VOLUMEN Y CLIENTES (SPRINT 4)
+============================================================================================
+Fecha de ejecucion: 2026-12-19 21:33:19
+
+============================================================================================
+PARTE B.2: DIAGNOSTICO POR CATEGORIA (PRECIO VS VOLUMEN) Y MARGEN
+============================================================================================
+
+--- Control de Unidades de Medida (UN vs KG) por categoria ---
+categoria             | unidades_medida | n_um | skus
+----------------------+-----------------+------+-----
+Bebidas y Licores     | UN              | 1    | 8   
+Carnicería y Aves     | KG              | 1    | 8   
+Charcutería y Lácteos | KG              | 1    | 8   
+Cuidado Personal      | UN              | 1    | 8   
+Despensa Seca         | UN              | 1    | 8   
+
+--- Tabla 1: Desempeno por Categoria - Total Cadena (31d Oct vs 30d Nov) ---
+categoria             | um | vpd_oct | vpd_nov | var_vpd | vol/d_O | vol/d_N | var_vol | ppu_O | ppu_N | var_ppu
+----------------------+----+---------+---------+---------+---------+---------+---------+-------+-------+--------
+Bebidas y Licores     | UN | 864.90  | 950.12  | +9.85%  | 155.2   | 181.4   | +16.89% | 5.57  | 5.24  | -6.02% 
+Carnicería y Aves     | KG | 591.38  | 603.33  | +2.02%  | 90.8    | 92.5    | +1.82%  | 6.51  | 6.53  | +0.19% 
+Despensa Seca         | UN | 364.11  | 352.32  | -3.24%  | 157.1   | 151.3   | -3.65%  | 2.32  | 2.33  | +0.43% 
+Cuidado Personal      | UN | 580.63  | 560.73  | -3.43%  | 160.8   | 153.0   | -4.85%  | 3.61  | 3.66  | +1.50% 
+Charcutería y Lácteos | KG | 848.65  | 781.07  | -7.96%  | 87.4    | 67.1    | -23.20% | 9.71  | 11.64 | +19.84%
+
+--- Tabla 2: Descomposicion exacta Precio vs Volumen a nivel SKU (USD/dia y % sobre VPD Oct) ---
+categoria             | delta_vpd$ | ef_vol$ | ef_precio$ | ef_vol% | ef_pre% | var_vpd%
+----------------------+------------+---------+------------+---------+---------+---------
+Bebidas y Licores     | +85.22     | +135.30 | -50.08     | +15.64% | -5.79%  | +9.85%  
+Carnicería y Aves     | +11.95     | +5.95   | +6.00      | +1.01%  | +1.02%  | +2.02%  
+Despensa Seca         | -11.79     | -15.37  | +3.58      | -4.22%  | +0.98%  | -3.24%  
+Cuidado Personal      | -19.89     | -25.44  | +5.54      | -4.38%  | +0.95%  | -3.43%  
+Charcutería y Lácteos | -67.58     | -197.76 | +130.18    | -23.30% | +15.34% | -7.96%  
+TOTAL CADENA          | -2.09      | -97.31  | +95.22     | -2.99%  | +2.93%  | -0.06%  
+
+--- Tabla 3: Validacion en Tiendas Comparables SSS (6 tiendas sin S003 ni S008) ---
+categoria             | vpd_O_sss | vpd_N_sss | var_vpd% | var_vol% | var_ppu% | ef_vol% | ef_pre%
+----------------------+-----------+-----------+----------+----------+----------+---------+--------
+Bebidas y Licores     | 747.59    | 837.48    | +12.02%  | +18.66%  | -5.59%   | +17.93% | -5.90% 
+Carnicería y Aves     | 512.85    | 529.71    | +3.29%   | +3.24%   | +0.04%   | +2.26%  | +1.03% 
+Cuidado Personal      | 493.00    | 491.26    | -0.35%   | -1.66%   | +1.33%   | -1.34%  | +0.98% 
+Despensa Seca         | 316.38    | 311.04    | -1.69%   | -2.13%   | +0.45%   | -2.68%  | +1.00% 
+Charcutería y Lácteos | 728.74    | 684.77    | -6.03%   | -21.56%  | +19.79%  | -21.69% | +15.66%
+
+--- Tabla 4: Top SKUs que explican la variacion en 'Bebidas y Licores' y 'Charcutería y Lácteos' ---
+categoria             | sku   | producto                 | um | vpd_O  | vpd_N  | vol%  | ppu% | mgnO% | mgnN%
+----------------------+-------+--------------------------+----+--------+--------+-------+------+-------+------
+Bebidas y Licores     | P0027 | Bebidas Marca C 300ml    | UN | 164.78 | 138.13 | -11.8 | -4.9 | 27.2  | 23.5 
+Bebidas y Licores     | P0026 | Bebidas Marca B 200ml    | UN | 107.94 | 132.9  | 29.7  | -5.1 | 30.3  | 26.6 
+Bebidas y Licores     | P0030 | Bebidas Marca F 600ml    | UN | 110.66 | 130.59 | 24.3  | -5.0 | 33.1  | 29.5 
+Bebidas y Licores     | P0029 | Bebidas Marca E 500ml    | UN | 136.1  | 155.27 | 20.1  | -5.0 | 32.4  | 28.8 
+Bebidas y Licores     | P0032 | Bebidas Marca H 800ml    | UN | 112.25 | 131.05 | 22.9  | -5.0 | 34.5  | 31.0 
+Bebidas y Licores     | P0025 | Bebidas Marca A 100ml    | UN | 70.48  | 87.72  | 30.9  | -4.9 | 31.8  | 28.2 
+Bebidas y Licores     | P0028 | Bebidas Marca D 400ml    | UN | 85.15  | 100.24 | 24.0  | -5.1 | 33.8  | 30.3 
+Bebidas y Licores     | P0031 | Bebidas Marca G 700ml    | UN | 77.52  | 74.21  | 0.7   | -4.9 | 30.2  | 26.6 
+Charcutería y Lácteos | P0011 | Charcutería Marca C 300g | KG | 132.07 | 112.54 | -29.0 | 20.0 | 26.6  | 38.9 
+Charcutería y Lácteos | P0015 | Charcutería Marca G 700g | KG | 138.21 | 122.34 | -26.3 | 20.0 | 29.1  | 40.9 
+Charcutería y Lácteos | P0013 | Charcutería Marca E 500g | KG | 108.4  | 97.18  | -25.3 | 20.0 | 25.7  | 38.1 
+Charcutería y Lácteos | P0009 | Charcutería Marca A 100g | KG | 78.58  | 68.67  | -27.2 | 20.0 | 30.0  | 41.7 
+Charcutería y Lácteos | P0016 | Charcutería Marca H 800g | KG | 81.3   | 73.55  | -24.6 | 20.0 | 24.7  | 37.2 
+Charcutería y Lácteos | P0012 | Charcutería Marca D 400g | KG | 85.09  | 80.51  | -21.2 | 20.0 | 25.7  | 38.1 
+Charcutería y Lácteos | P0010 | Charcutería Marca B 200g | KG | 101.3  | 105.79 | -13.0 | 20.0 | 27.0  | 39.1 
+Charcutería y Lácteos | P0014 | Charcutería Marca F 600g | KG | 123.7  | 120.5  | -18.8 | 20.0 | 31.2  | 42.7 
+
+--- Tabla 5: Impacto por Sucursal (VPD real) en 'Charcutería y Lácteos' y 'Bebidas y Licores' ---
+categoria             | id   | sucursal        | vpd_O  | vpd_N  | var_vpd% | var_vol% | var_ppu%
+----------------------+------+-----------------+--------+--------+----------+----------+---------
+Bebidas y Licores     | S007 | Prados del Este | 130.15 | 130.76 | +0.47%   | +4.62%   | -3.97%  
+Bebidas y Licores     | S003 | Los Cedros      | 117.31 | 124.45 | +6.09%   | +14.67%  | -7.49%  
+Bebidas y Licores     | S005 | El Paraíso      | 103.78 | 111.87 | +7.80%   | +15.48%  | -6.65%  
+Bebidas y Licores     | S001 | Altamira Sur    | 170.28 | 183.55 | +7.80%   | +15.63%  | -6.77%  
+Bebidas y Licores     | S006 | Sabana Grande   | 52.54  | 59.82  | +13.85%  | +19.80%  | -4.97%  
+Bebidas y Licores     | S002 | Parque Central  | 153.18 | 180.36 | +17.74%  | +24.14%  | -5.16%  
+Bebidas y Licores     | S004 | Valle Arriba    | 137.66 | 171.12 | +24.30%  | +31.49%  | -5.47%  
+Bebidas y Licores     | S008 | Bello Monte     | N/A    | 59.36  | APERTURA | APERTURA | APERTURA
+Charcutería y Lácteos | S001 | Altamira Sur    | 172.42 | 145.24 | -15.76%  | -29.22%  | +19.02% 
+Charcutería y Lácteos | S006 | Sabana Grande   | 54.50  | 48.64  | -10.75%  | -28.80%  | +25.34% 
+Charcutería y Lácteos | S003 | Los Cedros      | 119.91 | 103.89 | -13.36%  | -27.32%  | +19.20% 
+Charcutería y Lácteos | S002 | Parque Central  | 151.39 | 130.16 | -14.03%  | -27.22%  | +18.14% 
+Charcutería y Lácteos | S007 | Prados del Este | 126.57 | 121.21 | -4.24%   | -19.88%  | +19.52% 
+Charcutería y Lácteos | S005 | El Paraíso      | 91.06  | 91.19  | +0.14%   | -14.92%  | +17.70% 
+Charcutería y Lácteos | S004 | Valle Arriba    | 132.80 | 148.33 | +11.70%  | -8.28%   | +21.78% 
+Charcutería y Lácteos | S008 | Bello Monte     | N/A    | 54.10  | APERTURA | APERTURA | APERTURA
+
+============================================================================================
+[APORTE ADICIONAL] CONTRIBUCION Y VARIACION DEL MARGEN BRUTO POR CATEGORIA
+============================================================================================
+categoria             | mgn$_oct  | mgn$_nov  | delta_mgn$ | mgn%_O | mgn%_N | delta_pp  | peso_mgn_N
+----------------------+-----------+-----------+------------+--------+--------+-----------+-----------
+Charcutería y Lácteos | 7,277.92  | 9,310.53  | +2,032.61  | 27.66% | 39.73% | +12.07 pp | 30.9%     
+Carnicería y Aves     | 4,307.57  | 4,401.80  | +94.23     | 23.50% | 24.32% | +0.82 pp  | 14.6%     
+Despensa Seca         | 2,371.86  | 2,301.23  | -70.63     | 21.01% | 21.77% | +0.76 pp  | 7.6%      
+Cuidado Personal      | 6,410.05  | 6,097.81  | -312.24    | 35.61% | 36.25% | +0.64 pp  | 20.3%     
+Bebidas y Licores     | 8,421.05  | 7,998.30  | -422.75    | 31.41% | 28.06% | -3.35 pp  | 26.6%     
+TOTAL CADENA          | 28,788.45 | 30,109.67 | +1,321.22  | 28.58% | 30.90% | +2.33 pp  | 100.0%    
+
+============================================================================================
+PARTE B.3: CLIENTES FIDELIZADOS, TICKET PROMEDIO Y GASTO MENSUAL
+============================================================================================
+
+--- Tabla 6: Auditoria de id_cliente (Fidelizados vs CLI_GENERICO_CAJA) ---
+tipo_id                | mes     | lineas | tickets | ids_distintos | venta_usd
+-----------------------+---------+--------+---------+---------------+----------
+CLI_GENERICO_CAJA      | 2026-10 | 2303   | 1329    | 1             | 20711.49 
+FIDELIZADO (id valido) | 2026-10 | 8808   | 5124    | 1707          | 80027.96 
+CLI_GENERICO_CAJA      | 2026-11 | 2031   | 1197    | 1             | 18961.4  
+FIDELIZADO (id valido) | 2026-11 | 8479   | 4881    | 1681          | 78465.76 
+
+--- Tabla 7: KPIs de Clientes Fidelizados vs No Fidelizados (agrupado por id_transaccion) ---
+indicador                                      | 2026-10            | 2026-11            | variacion    
+-----------------------------------------------+--------------------+--------------------+--------------
+Fidelizados - Clientes Unicos Activos          | 1,707              | 1,681              | -1.52%       
+Fidelizados - Tickets Unicos                   | 5,124              | 4,881              | -4.74%       
+Fidelizados - Venta Neta USD (% cadena)        | $80,027.96 (79.4%) | $78,465.76 (80.5%) | -1.95%       
+Fidelizados - Ticket Promedio ($)              | $15.62             | $16.08             | +2.93%       
+Fidelizados - Frecuencia (tickets / cliente)   | 3.00               | 2.90               | -3.27%       
+Fidelizados - Gasto Mensual / Cliente ($)      | $46.88             | $46.68             | -0.44%       
+Fidelizados - Lineas (SKUs) por Ticket         | 1.72               | 1.74               | +1.06%       
+No Fidelizados (CLI_GENERICO_CAJA) - Venta USD | $20,711.49 (20.6%) | $18,961.40 (19.5%) | -8.45%       
+No Fidelizados - Ticket Promedio ($)           | $15.58             | $15.84             | +1.65%       
+Total Cadena - Ticket Promedio Global ($)      | $15.61             | $16.03             | +2.68%       
+[CONTROL TRAMPA] Gasto/ID SIN excluir generico | $58.98             | $57.92             | Sesgo: +24.1%
+
+--- Tabla 8: Dinamica de Retencion de Clientes Fidelizados (Oct -> Nov 2026) ---
+cli_oct | cli_nov | retenidos_ambos | tasa_retencion | solo_oct | nuevos_nov
+--------+---------+-----------------+----------------+----------+-----------
+1707    | 1681    | 1595            | 93.4%          | 112      | 86        
+
+--- Control SSS (6 tiendas): Clientes Fidelizados sin efecto S003/S008 ---
+mes     | cli_unicos | tickets | tkt_prom$ | freq | gasto_cli$
+--------+------------+---------+-----------+------+-----------
+2026-10 | 1665       | 4441    | 15.55     | 2.67 | 41.48     
+2026-11 | 1628       | 4283    | 16.08     | 2.63 | 42.29     
+
+============================================================================================
+GRAFICOS DEFINITIVOS GENERADOS (300 DPI - PALETA CORPORATIVA 2A)
+============================================================================================
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\04_categorias_precio_vs_volumen.png
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\05_clientes_fidelizados.png
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\06_margen_categorias_pareto_extra.png
