@@ -1,0 +1,513 @@
+
+==============================================================================
+REPORTE DE AUDITORIA CRUDA - SUPERMERCADOS GAMA (SPRINT 1)
+==============================================================================
+Fecha de ejecucion: 2026-12-19 21:33:13
+Python: 3.14.3 | DuckDB: 2.0.1
+Carpeta de datos: C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\datos
+
+==============================================================================
+TABLA 'ventas' <- ventas_oct_nov_2026.csv
+==============================================================================
+Tamano: 1871.08 KB | Encoding: utf-8-sig | BOM: True | Fin de linea: CRLF (Windows) | Delimitador: ','
+
+--- Primeras 5 lineas crudas del archivo ---
+  L1: id_transaccion,fecha,id_sucursal,id_cliente,id_producto,cantidad,moneda_registro,monto_sin_iva,monto_iva,monto_con_iva,metodo_pago,estado_transaccion
+  L2: TX105142,2026-10-25,S004,C1040,P0029,2.0,USD,14.4,2.3,16.7,ZELLE,COMPLETADA
+  L3: TX107444,2026-11-06,S006,CLI_GENERICO_CAJA,P0033,2.0,USD,8.04,1.29,9.33,PUNTO_VENTA_BS,COMPLETADA
+  L4: TX104723,2026-10-23,S005,C1741,P0005,1.408,USD,10.84,0.0,10.84,PUNTO_VENTA_BS,COMPLETADA
+  L5: TX106203,2026-10-30,S007,CLI_GENERICO_CAJA,P0018,2.0,USD,3.54,0.28,3.82,CASHEA,COMPLETADA
+Total filas: 21,731 | Filas distintas: 21,681 | Duplicados exactos de fila completa: 50
+
+--- Perfil por columna (cargado como texto literal) ---
+columna            | tipo_auto | nulos | vacios | centinelas | esp_ext | distintos | min_txt    | max_txt          
+-------------------+-----------+-------+--------+------------+---------+-----------+------------+------------------
+id_transaccion     | VARCHAR   | 0     | 0      | 0          | 0       | 12591     | TX100001   | TX112531         
+fecha              | DATE      | 0     | 0      | 0          | 0       | 61        | 2026-10-01 | 2026-11-30       
+id_sucursal        | VARCHAR   | 0     | 0      | 0          | 0       | 8         | S001       | S008             
+id_cliente         | VARCHAR   | 0     | 0      | 0          | 0       | 1794      | C1001      | CLI_GENERICO_CAJA
+id_producto        | VARCHAR   | 0     | 0      | 0          | 0       | 40        | P0001      | P0040            
+cantidad           | DOUBLE    | 0     | 0      | 0          | 0       | 1925      | 0.24       | 4.0              
+moneda_registro    | VARCHAR   | 0     | 0      | 0          | 0       | 2         | USD        | VES              
+monto_sin_iva      | DOUBLE    | 0     | 0      | 0          | 0       | 2056      | 1.58       | 994.86           
+monto_iva          | DOUBLE    | 0     | 0      | 0          | 0       | 416       | 0.0        | 99.96            
+monto_con_iva      | DOUBLE    | 0     | 0      | 0          | 0       | 2197      | 1.7        | 9.99             
+metodo_pago        | VARCHAR   | 0     | 0      | 0          | 0       | 5         | CASHEA     | ZELLE            
+estado_transaccion | VARCHAR   | 0     | 0      | 0          | 0       | 2         | COMPLETADA | ERROR_TIMEOUT_POS
+
+--- Valores unicos en columnas categoricas (<= 25 distintos) ---
+
+  Columna 'id_sucursal' (8 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+S001          | 4481 
+S002          | 3857 
+S004          | 3615 
+S007          | 3039 
+S005          | 2558 
+S003          | 2467 
+S006          | 1384 
+S008          | 330  
+
+  Columna 'moneda_registro' (2 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+USD           | 21701
+VES           | 30   
+
+  Columna 'metodo_pago' (5 valores distintos no vacios):
+valor_literal  | filas
+---------------+------
+PAGO_MOVIL_BS  | 7105 
+PUNTO_VENTA_BS | 6854 
+EFECTIVO_USD   | 3542 
+CASHEA         | 2488 
+ZELLE          | 1742 
+
+  Columna 'estado_transaccion' (2 valores distintos no vacios):
+valor_literal     | filas
+------------------+------
+COMPLETADA        | 21671
+ERROR_TIMEOUT_POS | 60   
+
+==============================================================================
+TABLA 'productos' <- maestro_productos.csv
+==============================================================================
+Tamano: 4.41 KB | Encoding: utf-8-sig | BOM: True | Fin de linea: CRLF (Windows) | Delimitador: ','
+
+--- Primeras 5 lineas crudas del archivo ---
+  L1: id_producto,descripcion,id_categoria,categoria,gerencia,unidad_medida,costo_unitario_usd,precio_ref_sin_iva_usd,tasa_iva,estado_catalogo,fecha_actualizacion
+  L2: P0027,Bebidas Marca C 300ml,CAT04,Bebidas y Licores,Consumo,UN,5.45,7.49,0.16,ACTIVO,2026-10-01
+  L3: P0015,Charcutería Marca G 700g,CAT02,Charcutería y Lácteos,Frescos,KG,8.92,12.58,0.16,ACTIVO,2026-10-01
+  L4: P0009,Charcutería Marca A 100g,CAT02,Charcutería y Lácteos,Frescos,KG,4.94,7.36,0.0,HISTORICO_PROVEEDOR_ANT,2026-06-15
+  L5: P0024,Despensa Marca H 800ml,CAT03,Despensa Seca,Abarrotes,UN,1.56,1.96,0.16,ACTIVO,2026-10-01
+Total filas: 43 | Filas distintas: 43 | Duplicados exactos de fila completa: 0
+
+--- Perfil por columna (cargado como texto literal) ---
+columna                | tipo_auto | nulos | vacios | centinelas | esp_ext | distintos | min_txt               | max_txt                
+-----------------------+-----------+-------+--------+------------+---------+-----------+-----------------------+------------------------
+id_producto            | VARCHAR   | 0     | 0      | 0          | 0       | 40        | P0001                 | P0040                  
+descripcion            | VARCHAR   | 0     | 0      | 0          | 0       | 40        | Bebidas Marca A 100ml | Despensa Marca H 800ml 
+id_categoria           | VARCHAR   | 0     | 0      | 0          | 0       | 5         | CAT01                 | CAT05                  
+categoria              | VARCHAR   | 0     | 0      | 0          | 0       | 5         | Bebidas y Licores     | Despensa Seca          
+gerencia               | VARCHAR   | 0     | 0      | 0          | 0       | 4         | Abarrotes             | No Alimentos           
+unidad_medida          | VARCHAR   | 0     | 0      | 0          | 0       | 2         | KG                    | UN                     
+costo_unitario_usd     | DOUBLE    | 0     | 0      | 0          | 0       | 43        | 1.29                  | 8.92                   
+precio_ref_sin_iva_usd | DOUBLE    | 0     | 0      | 0          | 0       | 39        | 1.74                  | 9.56                   
+tasa_iva               | DOUBLE    | 0     | 0      | 0          | 0       | 3         | 0.0                   | 0.16                   
+estado_catalogo        | VARCHAR   | 0     | 0      | 0          | 0       | 2         | ACTIVO                | HISTORICO_PROVEEDOR_ANT
+fecha_actualizacion    | DATE      | 0     | 0      | 0          | 0       | 2         | 2026-06-15            | 2026-10-01             
+
+--- Valores unicos en columnas categoricas (<= 25 distintos) ---
+
+  Columna 'id_categoria' (5 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+CAT01         | 9    
+CAT02         | 9    
+CAT03         | 9    
+CAT04         | 8    
+CAT05         | 8    
+
+  Columna 'categoria' (5 valores distintos no vacios):
+valor_literal         | filas
+----------------------+------
+Carnicería y Aves     | 9    
+Charcutería y Lácteos | 9    
+Despensa Seca         | 9    
+Bebidas y Licores     | 8    
+Cuidado Personal      | 8    
+
+  Columna 'gerencia' (4 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+Frescos       | 18   
+Abarrotes     | 9    
+Consumo       | 8    
+No Alimentos  | 8    
+
+  Columna 'unidad_medida' (2 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+UN            | 25   
+KG            | 18   
+
+  Columna 'tasa_iva' (3 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+0.16          | 28   
+0.0           | 12   
+0.08          | 3    
+
+  Columna 'estado_catalogo' (2 valores distintos no vacios):
+valor_literal           | filas
+------------------------+------
+ACTIVO                  | 40   
+HISTORICO_PROVEEDOR_ANT | 3    
+
+  Columna 'fecha_actualizacion' (2 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+2026-10-01    | 40   
+2026-06-15    | 3    
+
+==============================================================================
+TABLA 'sucursales' <- maestro_sucursales.csv
+==============================================================================
+Tamano: 0.41 KB | Encoding: utf-8-sig | BOM: True | Fin de linea: CRLF (Windows) | Delimitador: ','
+
+--- Primeras 5 lineas crudas del archivo ---
+  L1: id_sucursal,nombre_sucursal,formato,m2_piso,zona
+  L2: S001,Sucursal Altamira Sur,Plus,2400,Este
+  L3: S002,Sucursal Parque Central,Plus,1950,Centro
+  L4: S003,Sucursal Los Cedros,Super,1450,Este
+  L5: S004,Sucursal Valle Arriba,Plus,1800,Sureste
+Total filas: 8 | Filas distintas: 8 | Duplicados exactos de fila completa: 0
+
+--- Perfil por columna (cargado como texto literal) ---
+columna         | tipo_auto | nulos | vacios | centinelas | esp_ext | distintos | min_txt               | max_txt              
+----------------+-----------+-------+--------+------------+---------+-----------+-----------------------+----------------------
+id_sucursal     | VARCHAR   | 0     | 0      | 0          | 0       | 8         | S001                  | S008                 
+nombre_sucursal | VARCHAR   | 0     | 0      | 0          | 0       | 8         | Sucursal Altamira Sur | Sucursal Valle Arriba
+formato         | VARCHAR   | 0     | 0      | 0          | 0       | 3         | Express               | Super                
+m2_piso         | BIGINT    | 0     | 0      | 0          | 0       | 8         | 1300                  | 420                  
+zona            | VARCHAR   | 0     | 0      | 0          | 0       | 5         | Centro                | Sureste              
+
+--- Valores unicos en columnas categoricas (<= 25 distintos) ---
+
+  Columna 'id_sucursal' (8 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+S001          | 1    
+S002          | 1    
+S003          | 1    
+S004          | 1    
+S005          | 1    
+S006          | 1    
+S007          | 1    
+S008          | 1    
+
+  Columna 'nombre_sucursal' (8 valores distintos no vacios):
+valor_literal            | filas
+-------------------------+------
+Sucursal Altamira Sur    | 1    
+Sucursal Bello Monte     | 1    
+Sucursal El Paraíso      | 1    
+Sucursal Los Cedros      | 1    
+Sucursal Parque Central  | 1    
+Sucursal Prados del Este | 1    
+Sucursal Sabana Grande   | 1    
+Sucursal Valle Arriba    | 1    
+
+  Columna 'formato' (3 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+Plus          | 3    
+Super         | 3    
+Express       | 2    
+
+  Columna 'm2_piso' (8 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+1300          | 1    
+1450          | 1    
+1500          | 1    
+1800          | 1    
+1950          | 1    
+2400          | 1    
+380           | 1    
+420           | 1    
+
+  Columna 'zona' (5 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+Centro        | 2    
+Este          | 2    
+Sureste       | 2    
+Centro-Sur    | 1    
+Oeste         | 1    
+
+==============================================================================
+TABLA 'tasas' <- tasas_bcv.csv
+==============================================================================
+Tamano: 1.09 KB | Encoding: utf-8-sig | BOM: True | Fin de linea: CRLF (Windows) | Delimitador: ','
+
+--- Primeras 5 lineas crudas del archivo ---
+  L1: fecha,tasa_bcv_bs_usd
+  L2: 2026-10-01,42.59
+  L3: 2026-10-02,42.76
+  L4: 2026-10-03,42.76
+  L5: 2026-10-04,42.76
+Total filas: 61 | Filas distintas: 61 | Duplicados exactos de fila completa: 0
+
+--- Perfil por columna (cargado como texto literal) ---
+columna         | tipo_auto | nulos | vacios | centinelas | esp_ext | distintos | min_txt    | max_txt   
+----------------+-----------+-------+--------+------------+---------+-----------+------------+-----------
+fecha           | DATE      | 0     | 0      | 0          | 0       | 61        | 2026-10-01 | 2026-11-30
+tasa_bcv_bs_usd | DOUBLE    | 0     | 0      | 0          | 0       | 43        | 42.59      | 48.6      
+
+--- Valores unicos en columnas categoricas (<= 25 distintos) ---
+(Ninguna columna con <= 25 valores distintos)
+
+==============================================================================
+TABLA 'inventario' <- inventario_cierre_nov2026.csv
+==============================================================================
+Tamano: 11.12 KB | Encoding: utf-8-sig | BOM: True | Fin de linea: CRLF (Windows) | Delimitador: ','
+
+--- Primeras 5 lineas crudas del archivo ---
+  L1: fecha_corte,id_sucursal,id_producto,stock_disponible,stock_en_transito,unidad_medida
+  L2: 2026-11-30,S001,P0001,33.43,0.0,KG
+  L3: 2026-11-30,S001,P0002,61.79,0.0,KG
+  L4: 2026-11-30,S001,P0003,41.25,0.0,KG
+  L5: 2026-11-30,S001,P0004,53.47,0.0,KG
+Total filas: 320 | Filas distintas: 320 | Duplicados exactos de fila completa: 0
+
+--- Perfil por columna (cargado como texto literal) ---
+columna           | tipo_auto | nulos | vacios | centinelas | esp_ext | distintos | min_txt    | max_txt   
+------------------+-----------+-------+--------+------------+---------+-----------+------------+-----------
+fecha_corte       | DATE      | 0     | 0      | 0          | 0       | 1         | 2026-11-30 | 2026-11-30
+id_sucursal       | VARCHAR   | 0     | 0      | 0          | 0       | 8         | S001       | S008      
+id_producto       | VARCHAR   | 0     | 0      | 0          | 0       | 40        | P0001      | P0040     
+stock_disponible  | DOUBLE    | 0     | 0      | 0          | 0       | 206       | 0.0        | 97.0      
+stock_en_transito | DOUBLE    | 0     | 0      | 0          | 0       | 7         | 0.0        | 74.0      
+unidad_medida     | VARCHAR   | 0     | 0      | 0          | 0       | 2         | KG         | UN        
+
+--- Valores unicos en columnas categoricas (<= 25 distintos) ---
+
+  Columna 'fecha_corte' (1 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+2026-11-30    | 320  
+
+  Columna 'id_sucursal' (8 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+S001          | 40   
+S002          | 40   
+S003          | 40   
+S004          | 40   
+S005          | 40   
+S006          | 40   
+S007          | 40   
+S008          | 40   
+
+  Columna 'stock_en_transito' (7 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+0.0           | 314  
+46.0          | 1    
+48.0          | 1    
+63.0          | 1    
+65.0          | 1    
+71.0          | 1    
+74.0          | 1    
+
+  Columna 'unidad_medida' (2 valores distintos no vacios):
+valor_literal | filas
+--------------+------
+UN            | 192  
+KG            | 128  
+
+==============================================================================
+AUDITORIA ESPECIFICA: ventas_oct_nov_2026
+==============================================================================
+Llave [id_transaccion] -> llaves repetidas: 6,964 | filas excedentes: 9,140
+id_transaccion | fecha      | id_sucursal | id_cliente        | id_producto | cantidad | moneda_registro | monto_sin_iva | monto_iva | monto_con_iva | metodo_pago    | estado_transaccion
+---------------+------------+-------------+-------------------+-------------+----------+-----------------+---------------+-----------+---------------+----------------+-------------------
+TX100148       | 2026-10-01 | S005        | C1514             | P0013       | 0.539    | USD             | 5.15          | 0.0       | 5.15          | CASHEA         | COMPLETADA        
+TX100148       | 2026-10-01 | S005        | C1514             | P0010       | 1.229    | USD             | 11.75         | 0.0       | 11.75         | CASHEA         | COMPLETADA        
+TX100148       | 2026-10-01 | S005        | C1514             | P0005       | 0.814    | USD             | 6.27          | 0.0       | 6.27          | CASHEA         | COMPLETADA        
+TX100148       | 2026-10-01 | S005        | C1514             | P0013       | 0.539    | USD             | 5.15          | 0.0       | 5.15          | CASHEA         | COMPLETADA        
+TX101500       | 2026-10-08 | S001        | CLI_GENERICO_CAJA | P0025       | 1.0      | USD             | 3.84          | 0.61      | 4.45          | PUNTO_VENTA_BS | COMPLETADA        
+TX101500       | 2026-10-08 | S001        | CLI_GENERICO_CAJA | P0039       | 2.0      | USD             | 9.34          | 1.49      | 10.83         | PUNTO_VENTA_BS | COMPLETADA        
+TX101500       | 2026-10-08 | S001        | CLI_GENERICO_CAJA | P0039       | 2.0      | USD             | 9.34          | 1.49      | 10.83         | PUNTO_VENTA_BS | COMPLETADA        
+TX101500       | 2026-10-08 | S001        | CLI_GENERICO_CAJA | P0005       | 1.662    | USD             | 12.8          | 0.0       | 12.8          | PUNTO_VENTA_BS | COMPLETADA        
+TX102173       | 2026-10-11 | S002        | C2528             | P0028       | 3.0      | USD             | 13.56         | 2.17      | 15.73         | PUNTO_VENTA_BS | COMPLETADA        
+TX102173       | 2026-10-11 | S002        | C2528             | P0036       | 3.0      | USD             | 10.05         | 1.61      | 11.66         | PUNTO_VENTA_BS | COMPLETADA        
+TX102173       | 2026-10-11 | S002        | C2528             | P0036       | 3.0      | USD             | 10.05         | 1.61      | 11.66         | PUNTO_VENTA_BS | COMPLETADA        
+TX102173       | 2026-10-11 | S002        | C2528             | P0017       | 3.0      | USD             | 9.57          | 0.77      | 10.34         | PUNTO_VENTA_BS | COMPLETADA        
+TX102631       | 2026-10-13 | S003        | C1873             | P0002       | 0.559    | USD             | 3.43          | 0.0       | 3.43          | ZELLE          | COMPLETADA        
+TX102631       | 2026-10-13 | S003        | C1873             | P0002       | 0.559    | USD             | 3.43          | 0.0       | 3.43          | ZELLE          | COMPLETADA        
+TX102631       | 2026-10-13 | S003        | C1873             | P0004       | 1.065    | USD             | 5.09          | 0.0       | 5.09          | ZELLE          | COMPLETADA        
+TX102631       | 2026-10-13 | S003        | C1873             | P0032       | 1.0      | USD             | 6.35          | 1.02      | 7.37          | ZELLE          | COMPLETADA        
+TX105168       | 2026-10-25 | S004        | C1728             | P0021       | 3.0      | USD             | 5.22          | 0.84      | 6.06          | PAGO_MOVIL_BS  | COMPLETADA        
+TX105168       | 2026-10-25 | S004        | C1728             | P0005       | 0.834    | USD             | 6.42          | 0.0       | 6.42          | PAGO_MOVIL_BS  | COMPLETADA        
+TX105168       | 2026-10-25 | S004        | C1728             | P0023       | 2.0      | USD             | 5.68          | 0.91      | 6.59          | PAGO_MOVIL_BS  | COMPLETADA        
+TX105168       | 2026-10-25 | S004        | C1728             | P0005       | 0.834    | USD             | 6.42          | 0.0       | 6.42          | PAGO_MOVIL_BS  | COMPLETADA        
+Llave [id_transaccion + id_producto] -> llaves repetidas: 50 | filas excedentes: 50
+id_transaccion | fecha      | id_sucursal | id_cliente        | id_producto | cantidad | moneda_registro | monto_sin_iva | monto_iva | monto_con_iva | metodo_pago    | estado_transaccion
+---------------+------------+-------------+-------------------+-------------+----------+-----------------+---------------+-----------+---------------+----------------+-------------------
+TX102631       | 2026-10-13 | S003        | C1873             | P0002       | 0.559    | USD             | 3.43          | 0.0       | 3.43          | ZELLE          | COMPLETADA        
+TX110314       | 2026-11-20 | S008        | C2536             | P0012       | 1.303    | USD             | 12.27         | 0.0       | 12.27         | EFECTIVO_USD   | COMPLETADA        
+TX112259       | 2026-11-29 | S004        | C1133             | P0022       | 3.0      | USD             | 6.33          | 1.01      | 7.34          | PAGO_MOVIL_BS  | COMPLETADA        
+TX102631       | 2026-10-13 | S003        | C1873             | P0002       | 0.559    | USD             | 3.43          | 0.0       | 3.43          | ZELLE          | COMPLETADA        
+TX110314       | 2026-11-20 | S008        | C2536             | P0012       | 1.303    | USD             | 12.27         | 0.0       | 12.27         | EFECTIVO_USD   | COMPLETADA        
+TX111366       | 2026-11-25 | S007        | C2159             | P0017       | 1.0      | USD             | 3.22          | 0.26      | 3.48          | PUNTO_VENTA_BS | COMPLETADA        
+TX100590       | 2026-10-03 | S004        | CLI_GENERICO_CAJA | P0032       | 1.0      | USD             | 6.35          | 1.02      | 7.37          | PAGO_MOVIL_BS  | COMPLETADA        
+TX100590       | 2026-10-03 | S004        | CLI_GENERICO_CAJA | P0032       | 1.0      | USD             | 6.35          | 1.02      | 7.37          | PAGO_MOVIL_BS  | COMPLETADA        
+TX112259       | 2026-11-29 | S004        | C1133             | P0022       | 3.0      | USD             | 6.33          | 1.01      | 7.34          | PAGO_MOVIL_BS  | COMPLETADA        
+TX111366       | 2026-11-25 | S007        | C2159             | P0017       | 1.0      | USD             | 3.22          | 0.26      | 3.48          | PUNTO_VENTA_BS | COMPLETADA        
+
+--- Patrones de formato en columna 'fecha' ---
+patron     | filas | min_ej     | max_ej    
+-----------+-------+------------+-----------
+9999-99-99 | 21731 | 2026-10-01 | 2026-11-30
+
+--- Validacion ISO DATE en 'fecha' ---
+total_filas | no_parseables_iso | fuera_oct_nov_2026 | min_fecha_iso | max_fecha_iso
+------------+-------------------+--------------------+---------------+--------------
+21731       | 0                 | 0                  | 2026-10-01    | 2026-11-30   
+
+--- Calidad numerica en cantidad y montos (texto crudo) ---
+columna       | no_num_punto | parsea_coma | negativos | ceros | min  | max     
+--------------+--------------+-------------+-----------+-------+------+---------
+cantidad      | 0            | 0           | 0         | 0     | 0.24 | 4.00    
+monto_sin_iva | 0            | 0           | 0         | 0     | 1.58 | 1,007.12
+monto_iva     | 0            | 0           | 0         | 5446  | 0.00 | 161.25  
+monto_con_iva | 0            | 0           | 0         | 0     | 1.70 | 1,168.38
+
+--- Consistencia fiscal cruda: monto_con_iva vs (sin_iva + iva) ---
+evaluables | dif_mayor_0_02 | max_diferencia_abs  
+-----------+----------------+---------------------
+21731      | 0              | 0.010000000000218279
+
+--- Top 15 id_cliente mas frecuentes (detector de clientes genericos) ---
+id_cliente        | filas | tickets
+------------------+-------+--------
+CLI_GENERICO_CAJA | 4360  | 2541   
+C2292             | 27    | 16     
+C1223             | 27    | 12     
+C1874             | 26    | 12     
+C1916             | 25    | 14     
+C1175             | 25    | 15     
+C1548             | 24    | 12     
+C2662             | 23    | 11     
+C1464             | 23    | 12     
+C1510             | 23    | 11     
+C2058             | 22    | 11     
+C1497             | 22    | 11     
+C2217             | 22    | 13     
+C1435             | 22    | 11     
+C2255             | 22    | 12     
+
+--- Dias con al menos 1 registro crudo por sucursal y mes ---
+id_sucursal | prefijo_mes | filas_crudas | fechas_distintas
+------------+-------------+--------------+-----------------
+S001        | 2026-10     | 2305         | 31              
+S001        | 2026-11     | 2176         | 30              
+S002        | 2026-10     | 1929         | 31              
+S002        | 2026-11     | 1928         | 30              
+S003        | 2026-10     | 1535         | 31              
+S003        | 2026-11     | 932          | 20              
+S004        | 2026-10     | 1806         | 31              
+S004        | 2026-11     | 1809         | 30              
+S005        | 2026-10     | 1294         | 31              
+S005        | 2026-11     | 1264         | 30              
+S006        | 2026-10     | 726          | 31              
+S006        | 2026-11     | 658          | 30              
+S007        | 2026-10     | 1575         | 31              
+S007        | 2026-11     | 1464         | 30              
+S008        | 2026-11     | 330          | 15              
+
+--- [APORTE ADICIONAL] Resumen crudo por moneda, estado y metodo de pago ---
+moneda | estado            | metodo_pago    | filas | mediana_sin_iva | suma_cruda_sin_iva
+-------+-------------------+----------------+-------+-----------------+-------------------
+USD    | COMPLETADA        | PAGO_MOVIL_BS  | 7077  | 8.06            | 65114.2           
+USD    | COMPLETADA        | PUNTO_VENTA_BS | 6818  | 8.06            | 62221.49          
+USD    | COMPLETADA        | EFECTIVO_USD   | 3529  | 8.01            | 32382.71          
+USD    | COMPLETADA        | CASHEA         | 2480  | 8.06            | 23078.74          
+USD    | COMPLETADA        | ZELLE          | 1737  | 7.96            | 15495.62          
+USD    | ERROR_TIMEOUT_POS | PUNTO_VENTA_BS | 24    | 8.36            | 212.58            
+USD    | ERROR_TIMEOUT_POS | PAGO_MOVIL_BS  | 17    | 10.48           | 187.22            
+USD    | ERROR_TIMEOUT_POS | EFECTIVO_USD   | 9     | 4.67            | 63.79             
+USD    | ERROR_TIMEOUT_POS | CASHEA         | 7     | 6.66            | 51.28             
+USD    | ERROR_TIMEOUT_POS | ZELLE          | 3     | 4.57            | 15.61             
+VES    | COMPLETADA        | PUNTO_VENTA_BS | 12    | 570.99          | 6966.42           
+VES    | COMPLETADA        | PAGO_MOVIL_BS  | 11    | 392.29          | 4552.8            
+VES    | COMPLETADA        | EFECTIVO_USD   | 4     | 645.01          | 2481.5            
+VES    | COMPLETADA        | ZELLE          | 2     | 275.83          | 551.65            
+VES    | COMPLETADA        | CASHEA         | 1     | 924.61          | 924.61            
+
+==============================================================================
+AUDITORIA ESPECIFICA: MAESTROS, TASAS BCV E INVENTARIO
+==============================================================================
+
+--- maestro_productos: unicidad de id_producto (clave para riesgo 1:N) ---
+Llave [id_producto] -> llaves repetidas: 3 | filas excedentes: 3
+id_producto | descripcion              | id_categoria | categoria             | gerencia  | unidad_medida | costo_unitario_usd | precio_ref_sin_iva_usd | tasa_iva | estado_catalogo         | fecha_actualizacion
+------------+--------------------------+--------------+-----------------------+-----------+---------------+--------------------+------------------------+----------+-------------------------+--------------------
+P0001       | Carnicería Marca A 100g  | CAT01        | Carnicería y Aves     | Frescos   | KG            | 3.59               | 4.83                   | 0.0      | ACTIVO                  | 2026-10-01         
+P0001       | Carnicería Marca A 100g  | CAT01        | Carnicería y Aves     | Frescos   | KG            | 3.45               | 4.83                   | 0.0      | HISTORICO_PROVEEDOR_ANT | 2026-06-15         
+P0009       | Charcutería Marca A 100g | CAT02        | Charcutería y Lácteos | Frescos   | KG            | 4.94               | 7.36                   | 0.0      | HISTORICO_PROVEEDOR_ANT | 2026-06-15         
+P0009       | Charcutería Marca A 100g | CAT02        | Charcutería y Lácteos | Frescos   | KG            | 5.15               | 7.36                   | 0.0      | ACTIVO                  | 2026-10-01         
+P0017       | Despensa Marca A 100ml   | CAT03        | Despensa Seca         | Abarrotes | UN            | 2.29               | 3.19                   | 0.08     | HISTORICO_PROVEEDOR_ANT | 2026-06-15         
+P0017       | Despensa Marca A 100ml   | CAT03        | Despensa Seca         | Abarrotes | UN            | 2.39               | 3.19                   | 0.08     | ACTIVO                  | 2026-10-01         
+
+--- maestro_productos: calidad de costo_unitario_usd ---
+no_num | menor_o_igual_0 | min_costo | med_costo | max_costo
+-------+-----------------+-----------+-----------+----------
+0      | 0               | 1.29      | 3.45      | 8.92     
+
+--- maestro_sucursales: tabla completa ---
+id_sucursal | nombre_sucursal          | formato | m2_piso | zona      
+------------+--------------------------+---------+---------+-----------
+S001        | Sucursal Altamira Sur    | Plus    | 2400    | Este      
+S002        | Sucursal Parque Central  | Plus    | 1950    | Centro    
+S003        | Sucursal Los Cedros      | Super   | 1450    | Este      
+S004        | Sucursal Valle Arriba    | Plus    | 1800    | Sureste   
+S005        | Sucursal El Paraíso      | Super   | 1300    | Oeste     
+S006        | Sucursal Sabana Grande   | Express | 420     | Centro    
+S007        | Sucursal Prados del Este | Super   | 1500    | Sureste   
+S008        | Sucursal Bello Monte     | Express | 380     | Centro-Sur
+
+--- tasas_bcv: cobertura de calendario Oct-Nov 2026 y rango ---
+Llave [fecha] -> llaves repetidas: 0 | filas excedentes: 0
+mes     | registros | min_tasa | avg_tasa | max_tasa | invalidas
+--------+-----------+----------+----------+----------+----------
+2026-10 | 31        | 42.59    | 44.011   | 45.6     | 0        
+2026-11 | 30        | 45.6     | 47.261   | 48.6     | 0        
+(0 filas)
+
+--- inventario_cierre_nov2026: unicidad de (id_sucursal, id_producto) ---
+Llave [id_sucursal + id_producto] -> llaves repetidas: 0 | filas excedentes: 0
+
+--- inventario_cierre_nov2026: rangos de columnas de stock ---
+columna           | no_num | negativos | ceros | min  | max   
+------------------+--------+-----------+-------+------+-------
+stock_disponible  | 0      | 0         | 6     | 0.00 | 521.00
+stock_en_transito | 0      | 0         | 314   | 0.00 | 74.00 
+
+==============================================================================
+AUDITORIA RELACIONAL: CARDINALIDAD 1:N Y HUERFANOS
+==============================================================================
+
+--- Cruce directo ventas LEFT JOIN productos (efecto de duplicados 1:N) ---
+filas_ventas_antes | filas_tras_left_join | filas_multiplicadas | ventas_huerfanas_sin_prod
+-------------------+----------------------+---------------------+--------------------------
+21731              | 23335                | 1604                | 0                        
+
+--- Suma cruda monto_sin_iva por mes: ANTES vs DESPUES del JOIN directo ---
+mes     | filas_antes | filas_despues | suma_antes | suma_despues | dif_inflada_por_join
+--------+-------------+---------------+------------+--------------+---------------------
+2026-10 | 11170       | 11997         | 101282.33  | 107367.21    | 6084.88             
+2026-11 | 10561       | 11338         | 113017.89  | 119012.07    | 5994.18             
+
+--- Cruce ventas x sucursales ---
+ventas_sin_sucursal | sucursales_en_ventas | sucursales_en_maestro
+--------------------+----------------------+----------------------
+0                   | 8                    | 8                    
+
+--- Cruce ventas x tasas_bcv (fechas sin tasa) ---
+ventas_sin_tasa | fechas_distintas_sin_tasa
+----------------+--------------------------
+0               | 0                        
+
+--- Cruce inventario x productos y sucursales ---
+filas_inv_antes | filas_inv_tras_join_prod | inv_sin_producto | inv_sin_sucursal
+----------------+--------------------------+------------------+-----------------
+320             | 344                      | 0                | 0               
+
+==============================================================================
+FIN DE LA AUDITORIA CRUDA
+==============================================================================
+Reporte guardado localmente en: C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\reportes\01_auditoria_cruda.txt

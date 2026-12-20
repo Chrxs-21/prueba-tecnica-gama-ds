@@ -1,0 +1,108 @@
+
+======================================================================================
+REPORTE PARTE B.1: SUCURSALES, DIAS OPERADOS, SSS Y M2 (SPRINT 3)
+======================================================================================
+Fecha de ejecucion: 2026-12-19 21:33:16
+
+======================================================================================
+PARTE B.1: DESEMPENO POR SUCURSAL, DIAS OPERADOS Y VPD
+======================================================================================
+
+--- Tabla 1: Venta Total, Dias Operados, VPD y Margen % por sucursal ---
+id   | sucursal        | fmt     | dias(O/N) | vta_oct   | vta_nov   | var_tot  | vpd_oct | vpd_nov | var_vpd  | mgn_%(O->N)   
+-----+-----------------+---------+-----------+-----------+-----------+----------+---------+---------+----------+---------------
+S001 | Altamira Sur    | Plus    | 31/30     | 20,535.56 | 19,178.12 | -6.61%   | 662.44  | 639.27  | -3.50%   | 28.72%->30.82%
+S002 | Parque Central  | Plus    | 31/30     | 17,503.80 | 17,540.38 | +0.21%   | 564.64  | 584.68  | +3.55%   | 28.46%->30.55%
+S003 | Los Cedros      | Super   | 31/20     | 13,984.61 | 8,668.64  | -38.01%  | 451.12  | 433.43  | -3.92%   | 28.72%->30.98%
+S004 | Valle Arriba    | Plus    | 31/30     | 16,179.34 | 17,360.83 | +7.30%   | 521.91  | 578.69  | +10.88%  | 28.49%->31.23%
+S005 | El Paraíso      | Super   | 31/30     | 11,627.47 | 11,637.29 | +0.08%   | 375.08  | 387.91  | +3.42%   | 28.50%->30.82%
+S006 | Sabana Grande   | Express | 31/30     | 6,410.46  | 6,074.27  | -5.24%   | 206.79  | 202.48  | -2.09%   | 28.52%->31.05%
+S007 | Prados del Este | Super   | 31/30     | 14,498.21 | 13,836.84 | -4.56%   | 467.68  | 461.23  | -1.38%   | 28.56%->30.99%
+S008 | Bello Monte     | Express | 0/15      | 0.00      | 3,130.79  | APERTURA | N/A     | 208.72  | APERTURA | N/A->31.09%   
+
+--- Tabla 2: Calendario operativo real de S003 (Los Cedros) y S008 (Bello Monte) ---
+S003 Los Cedros - Dias SIN ventas en Noviembre (10 dias):
+fecha_sin_venta | dia_semana
+----------------+-----------
+2026-11-01      | Sunday    
+2026-11-02      | Monday    
+2026-11-03      | Tuesday   
+2026-11-04      | Wednesday 
+2026-11-05      | Thursday  
+2026-11-06      | Friday    
+2026-11-07      | Saturday  
+2026-11-08      | Sunday    
+2026-11-09      | Monday    
+2026-11-10      | Tuesday   
+
+S008 Bello Monte - Ventana real de operacion:
+id   | primera_venta | ultima_venta | dias_con_venta | dias_cal_rango
+-----+---------------+--------------+----------------+---------------
+S008 | 2026-11-16    | 2026-11-30   | 15             | 15            
+
+======================================================================================
+RESUMEN DE COMPARABILIDAD TEMPORAL Y TIENDAS COMPARABLES (SSS)
+======================================================================================
+indicador                                      | 2026-10    | 2026-11   | delta_abs | delta_pct
+-----------------------------------------------+------------+-----------+-----------+----------
+Total Cadena (8 tiendas) - Monto Mensual       | 100,739.45 | 97,427.16 | -3,312.29 | -3.29%   
+Total Cadena - VPD Calendario (31d vs 30d)     | 3,249.66   | 3,247.57  | -2.09     | -0.06%   
+Total Cadena - Venta/Dia-Tienda (217 vs 215... | 464.24     | 453.15    | -11.09    | -2.39%   
+SSS Estricto (6 tiendas completas) - Total     | 86,754.84  | 85,627.73 | -1,127.11 | -1.30%   
+SSS Estricto (6 tiendas) - VPD (31d vs 30d)    | 2,798.54   | 2,854.26  | +55.71    | +1.99%   
+SSS Estricto (6 tiendas) - Margen Bruto ($)    | 24,772.58  | 26,450.47 | +1,677.89 | +6.77%   
+Red Existente (7 tiendas sin S008) - Total     | 100,739.45 | 94,296.37 | -6,443.08 | -6.40%   
+Red Existente (7 tiendas) - Suma de VPDs       | 3,249.66   | 3,287.69  | +38.03    | +1.17%   
+
+--- Descomposicion exacta de la variacion mensual de la Cadena (Puente USD) ---
+componente_puente                                         | usd       
+----------------------------------------------------------+-----------
+Venta Neta Octubre 2026 (base)                            | 100,739.45
+  1) Efecto calendario 30 vs 31 dias en SSS (6 tiendas)   | -2,798.54 
+  2) Efecto desempeno diario (VPD) en SSS (6 tiendas)     | +1,671.43 
+  3) Efecto dias perdidos en S003 Los Cedros (20 vs 31d)  | -4,962.28 
+  4) Efecto desempeno diario (VPD) en S003 (20d operados) | -353.69   
+  5) Aporte apertura S008 Bello Monte (15d operados)      | +3,130.79 
+= Variacion neta total Oct -> Nov                         | -3,312.29 
+Venta Neta Noviembre 2026 (cierre)                        | 97,427.16 
+
+======================================================================================
+[APORTE ADICIONAL] PRODUCTIVIDAD POR PISO DE VENTA (USD / m2 / DIA) Y CALENDARIO
+======================================================================================
+
+--- Ranking de productividad por sucursal (ordenado por Nov USD / m2 / dia) ---
+id   | sucursal        | formato | zona       | m2    | usd_m2_d_oct | usd_m2_d_nov | var_%    | tkt/dia_nov
+-----+-----------------+---------+------------+-------+--------------+--------------+----------+------------
+S008 | Bello Monte     | Express | Centro-Sur | 380   | N/A          | 0.549        | APERTURA | 12.7       
+S006 | Sabana Grande   | Express | Centro     | 420   | 0.492        | 0.482        | -2.09%   | 12.9       
+S004 | Valle Arriba    | Plus    | Sureste    | 1,800 | 0.290        | 0.321        | +10.88%  | 34.0       
+S007 | Prados del Este | Super   | Sureste    | 1,500 | 0.312        | 0.307        | -1.38%   | 28.5       
+S002 | Parque Central  | Plus    | Centro     | 1,950 | 0.290        | 0.300        | +3.55%   | 36.2       
+S003 | Los Cedros      | Super   | Este       | 1,450 | 0.311        | 0.299        | -3.92%   | 27.1       
+S005 | El Paraíso      | Super   | Oeste      | 1,300 | 0.289        | 0.298        | +3.42%   | 24.9       
+S001 | Altamira Sur    | Plus    | Este       | 2,400 | 0.276        | 0.266        | -3.50%   | 41.7       
+
+--- Productividad agregada por Formato (Plus / Super / Express) ---
+formato | mes     | tiendas | m2_tot | venta_usd | usd_m2_dia | mgn_% | tkt/dia_tda
+--------+---------+---------+--------+-----------+------------+-------+------------
+Express | 2026-10 | 1       | 420    | 6410.46   | 0.492      | 28.52 | 13.2       
+Express | 2026-11 | 2       | 800    | 9205.06   | 0.503      | 31.07 | 12.8       
+Plus    | 2026-10 | 3       | 6150   | 54218.7   | 0.284      | 28.57 | 37.9       
+Plus    | 2026-11 | 3       | 6150   | 54079.33  | 0.293      | 30.86 | 37.3       
+Super   | 2026-10 | 3       | 4250   | 40110.29  | 0.304      | 28.6  | 27.1       
+Super   | 2026-11 | 3       | 4250   | 34142.77  | 0.302      | 30.93 | 26.8       
+
+--- Control calendario: composicion de dias de semana y venta promedio diaria (SSS 6) ---
+mes     | tipo_dia                | dias | vpd_prom_sss6
+--------+-------------------------+------+--------------
+2026-10 | Entre semana (Lun-Vie)  | 22   | 2658.82      
+2026-10 | Fin de semana (Sab-Dom) | 9    | 3140.08      
+2026-11 | Entre semana (Lun-Vie)  | 21   | 2720.12      
+2026-11 | Fin de semana (Sab-Dom) | 9    | 3167.26      
+
+======================================================================================
+GRAFICOS DEFINITIVOS GENERADOS (300 DPI - PALETA CORPORATIVA 2A)
+======================================================================================
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\01_cascada_conciliacion_nov.png
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\02_vpd_sucursales_oct_vs_nov.png
+  - C:\Users\Chris\Documents\GitHub\prueba-tecnica-gama-ds\salidas\graficos\03_productividad_m2_extra.png

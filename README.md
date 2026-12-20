@@ -1,75 +1,83 @@
-# Prueba Técnica — Analítica Comercial Supermercados Gama (Oct–Nov 2026)
+# Análisis Comercial — Supermercados Gama (Octubre vs. Noviembre 2026)
 
-Análisis reproducible de ventas, desempeño comercial e inventario de una cadena de 8 sucursales para explicar la variación entre **octubre y noviembre de 2026** y resolver la discrepancia entre las cifras de Finanzas y Operaciones.
-
-**Stack técnico:** Python (`pandas`, `matplotlib`, `seaborn`) + SQL embebido con `duckdb`.
+Informe ejecutivo y pipeline analítico reproducible de extremo a extremo para conciliar las diferencias reportadas entre **Finanzas (+10,85%)** y **Operaciones (~-3%)**, evaluar el desempeño real por sucursal, categoría y clientes, y definir las prioridades de inventario y precios para diciembre.
 
 ---
 
-## Estructura del proyecto
+## Resumen Ejecutivo
+
+* **Venta neta real conciliada (USD sin IVA):** pasó de **USD 100.739,45** en octubre a **USD 97.427,16** en noviembre (**-3,29%** mensual). El falso crecimiento reportado por Finanzas se originó por cruces 1:N en el catálogo histórico, duplicados exactos, cobros fallidos (`ERROR_TIMEOUT_POS`) y 30 líneas en bolívares sumadas sin convertir.
+* **Rentabilidad en expansión:** el margen bruto creció de **USD 28.788,45 (28,58%)** a **USD 30.109,67 (30,90%)**, es decir, **+USD 1.321,22 (+4,59% | +2,33 pp)**.
+* **Desempeño comparable (SSS) positivo:** al descontar el día calendario menos de noviembre (30 vs. 31), el cierre temporal de **Los Cedros (S003)** durante 10 días y la apertura de **Bello Monte (S008)** el 16 de noviembre, las **6 tiendas comparables** crecieron **+1,99%** en venta promedio diaria y **+6,77%** en margen bruto.
+* **Clientes fielizados sanos:** tras aislar las ventas genéricas en caja (`CLI_GENERICO_CAJA`, ~20% de los ingresos), la retención octubre–noviembre superó el **93%** con ticket promedio al alza.
+* **Salud del inventario:** **308 de 320 combinaciones tienda-producto (96,2%)** están en rango saludable y no hay stock muerto. Los desbalances se concentran en **6 quiebres de Bebidas** y **6 focos de sobre-stock en Cuidado Personal**.
+
+### 3 Prioridades para Diciembre
+
+1. **Abastecimiento de Bebidas (S001 Altamira Sur y S004 Valle Arriba):** priorizar la recepción de los **6 pedidos en tránsito** (~14 días de cobertura) para proteger **USD 134,59/día** en ventas en riesgo (**USD 942,16 por semana de retraso**).
+2. **Liberación de capital en Cuidado Personal (S002 Parque Central y S007 Prados del Este):** frenar compras, redistribuir excedentes y activar promociones sobre `P0033`, `P0034` y `P0035` para liberar hasta **USD 3.487,00** (llevando cobertura de 98–135 días a 30 días).
+3. **Ajuste selectivo de precios en Charcutería e identificación en caja:** moderar el alza de +20% en las tiendas más sensibles al volumen sin sacrificar margen en Valle Arriba, e incentivar el registro de clientes en caja para capturar parte del ~20% de ventas no identificadas.
+
+---
+
+## Cómo reproducir el proyecto (1 clic)
+
+El repositorio incluye los datos de origen (`datos/`) para facilitar la revisión en un entorno privado y está diseñado para ejecutarse completo con **Run All**.
+
+1. **Crear y activar el entorno virtual e instalar dependencias** (verificado en Python 3.14.3):
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   *(En macOS/Linux: `source .venv/bin/activate`)*
+
+2. **Abrir el notebook principal:**
+   * En VS Code: abre `analisis_comercial_gama.ipynb` y selecciona el kernel `.venv`.
+   * O en el navegador: ejecuta `jupyter notebook` y abre `analisis_comercial_gama.ipynb`.
+
+3. **Ejecutar todo (`Restart Kernel & Run All`):**
+   La primera celda corre automáticamente el pipeline completo (`src/01` a `src/05`) usando `sys.executable`, regenera los archivos `.parquet`, reportes `.txt` y gráficos `.png`, y carga las tablas limpias con **DuckDB** (sin requerir `pyarrow` ni `fastparquet`).
+
+---
+
+## Estructura del Repositorio
 
 ```text
-prueba-tecnica-gama-ds/
-├── datos/                        # [Ignorado en Git] 5 CSV crudos entregados
+├── datos/                                 # 5 CSV originales (ventas, maestros, tasas BCV e inventario)
 ├── src/
-│   ├── 01_auditoria_cruda.py     # Inspección inicial y calidad de datos (DuckDB SQL)
-│   ├── 02_etl_limpieza.py        # Limpieza, validaciones y conciliación de Finanzas
-│   ├── 03_sucursales_sss.py      # VPD, días operados reales y tiendas comparables (SSS)
-│   ├── 04_categorias_clientes.py # Precio vs. volumen por categoría y clientes fidelizados
-│   └── 05_inventario_doi.py      # DOI, capital inmovilizado, quiebres y sobre-stock
+│   ├── 01_auditoria_cruda.py              # Perfilado literal y auditoría de cardinalidad 1:N
+│   ├── 02_etl_limpieza.py                 # Limpieza, conversión VES->USD, asserts y conciliación
+│   ├── 03_sucursales_sss.py               # Análisis por sucursal, días operados y Tiendas Comparables
+│   ├── 04_categorias_clientes.py          # Efecto precio vs. volumen (UN/KG) y fidelización
+│   ├── 05_inventario_capital_trabajo.py   # DOI ajustado, quiebres y sobre-stock
+│   └── 06_generar_notebook.py             # Generador automático del notebook final
 ├── salidas/
-│   ├── datos_procesados/         # [Ignorado en Git] Tablas limpias locales
-│   ├── reportes/                 # [Ignorado en Git] Resúmenes temporales de consola
-│   └── graficos/                 # [Versionado] Gráficos PNG a 300 DPI
-├── entregables/                  # [Versionado] Resumen ejecutivo (máx. 3 láminas)
-├── .gitignore
-├── requirements.txt
-└── README.md
+│   ├── graficos/                          # 8 visualizaciones ejecutivas (.png a 300 DPI)
+│   ├── reportes/                          # Respaldos tabulares en texto (.txt) de cada sprint
+│   └── datos_procesados/                  # Tablas Parquet (ignoradas en Git; se regeneran con Run All)
+├── analisis_comercial_gama.ipynb          # Informe ejecutivo principal (ya ejecutado con salidas visibles)
+├── requirements.txt                       # Dependencias exactas del entorno
+└── .gitignore                             # Exclusión de entorno virtual y archivos regenerables
 ```
 
 ---
 
-## Archivos de entrada (carpeta local `datos/`)
+## Hallazgos Clave de Calidad de Datos Corregidos
 
-Por confidencialidad, los datos originales no se suben a este repositorio. Para reproducir el análisis, deben ubicarse en `datos/` con sus nombres originales:
-
-1. `ventas_oct_nov_2026.csv`
-2. `maestro_productos.csv`
-3. `maestro_sucursales.csv`
-4. `tasas_bcv.csv`
-5. `inventario_cierre_nov2026.csv`
-
----
-
-## Alcance del proyecto (requerimientos del enunciado)
-
-* **Parte A — Auditoría y calidad de datos:** diagnóstico de las 5 tablas, anomalías, duplicados, estados inválidos, monedas y cardinalidad; conciliación de la cifra de Finanzas vs. Venta Neta real en USD y Margen Bruto.
-* **Parte B — Desempeño comercial:** comparación en Monto Total y Venta Promedio Diaria (VPD), días operados reales por tienda (incluyendo `S003` Los Cedros y `S008` Bello Monte), Same-Store Sales (SSS), efecto Precio vs. Volumen por categoría y métricas de clientes fidelizados.
-* **Parte C — Inventario y capital de trabajo:** Días de Inventario (DOI) usando VPD normalizada de noviembre, capital inmovilizado a costo, quiebres de alta rotación y sobre-stock severo (mayor a 60 días).
-* **Parte D — Síntesis ejecutiva:** máximo 3 láminas dirigidas al Gerente General con diagnóstico, focos críticos y 3 recomendaciones cuantificadas para diciembre.
+| Anomalía en origen | Magnitud detectada | Tratamiento aplicado |
+| :--- | :--- | :--- |
+| Catálogo histórico repetido (`maestro_productos.csv`) | 3 SKUs (`P0001`, `P0009`, `P0017`), 43 filas para 40 productos (+1.604 filas al cruzar) | Filtro a `estado_catalogo = 'ACTIVO'` antes del cruce |
+| Ventas en bolívares mezcladas con dólares | 30 líneas el 14-nov-2026 en S005 (`15.476,98 Bs`) | Conversión con tasa oficial BCV del día (**47,15 Bs/USD** = **USD 328,25**) |
+| Duplicados exactos en caja | 50 filas (26 en oct, 24 en nov) | Deduplicación de fila completa antes de filtrar |
+| Cobros fallidos (`ERROR_TIMEOUT_POS`) | 60 líneas (33 en oct, 27 en nov) | Conservación exclusiva de `estado_transaccion = 'COMPLETADA'` |
+| Compras sin cliente identificado (`CLI_GENERICO_CAJA`) | 4.360 filas / 2.541 tickets (~20%) | Se incluyen en venta total, pero se excluyen de métricas de fidelización |
 
 ---
 
-## Aportes adicionales al enunciado
+## Stack Tecnológico
 
-Los análisis siguientes **no están pedidos explícitamente en el enunciado**, pero se incluyen como valor agregado para reforzar el rigor técnico y de negocio. Dentro del código, gráficos e informe se identificarán siempre con la etiqueta `[Aporte adicional]` (y sufijo `_extra` en gráficos independientes):
-
-1. **Pruebas automatizadas de integridad (`assert`)** dentro del ETL para validar unicidad de claves, consistencia fiscal (`con IVA` vs. `sin IVA + IVA`), costos válidos e integridad referencial.
-2. **Productividad por piso de venta (`USD / m² / día`)** y comparación por formato (`Plus`, `Super`, `Express`) usando `m2_piso`.
-3. **Stock muerto puro y DOI con stock en tránsito**, separando SKUs con venta diaria igual a cero y distinguiendo quiebres con reposición en camino de quiebres sin cobertura.
-4. **Análisis Pareto (80/20) de capital inmovilizado y contribución al margen en USD**, para priorizar los SKUs y sucursales de mayor impacto real.
-5. **Diagnóstico de efecto cambiario y mezcla de medios de pago** con `tasas_bcv.csv`, para verificar si existen distorsiones por moneda de registro o tasa diaria.
-
----
-
-## Flujo de trabajo en Git
-
-Se utiliza un flujo secuencial por Sprints con ramas `main` (hitos estables) → `develop` (integración por Sprint) → ramas específicas (`chore/...`, `feat/...`, `docs/...`), con commits en español bajo convención *Conventional Commits*.
-
----
-
-## Reproducción y hallazgos
-
-* **Requisitos e instalación:** pendiente de registrar en `requirements.txt` tras verificar versiones locales.
-* **Ejecución:** pendiente de completar al finalizar los scripts en `src/`.
-* **Hallazgos principales:** se documentarán aquí una vez concluida la auditoría y el análisis de datos reales.
+* **Python 3.14.3**
+* **DuckDB 2.0.1** (SQL analítico y lectura/escritura nativa de Parquet)
+* **Pandas 3.1.2**, **Matplotlib 3.11.2**, **Seaborn 0.13.2**
+* **Jupyter / ipykernel** (informe interactivo reproducible)
